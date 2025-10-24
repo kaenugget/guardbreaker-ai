@@ -32,13 +32,13 @@ GuardBreaker AI is a full-stack educational application demonstrating AI securit
          │                  │                   │
          ▼                  ▼                   ▼
 ┌────────────────┐  ┌──────────────────┐  ┌──────────────────┐
-│  Redis Cloud   │  │   OpenAI API     │  │ Cloudflare KV    │
-│  (Primary)     │  │   (GPT-3.5)      │  │  (Cache Layer)   │
+│ Cloudflare KV  │  │   OpenAI API     │  │ Cloudflare AI    │
+│ (Redis-like)   │  │   (GPT-3.5)      │  │  (Optional)      │
 │                │  │                  │  │                  │
 │  - Sessions    │  │  - Chat          │  │  - Static Data   │
 │  - Cache       │  │  - Moderation    │  │  - Assets        │
-│  - Streams     │  │  - Embeddings    │  │                  │
-│  - Vectors     │  │                  │  │                  │
+│  - Rate Limits │  │  - Embeddings    │  │                  │
+│  - Patterns    │  │                  │  │                  │
 │  - Leaderboard │  │                  │  │                  │
 └────────────────┘  └──────────────────┘  └──────────────────┘
 ```

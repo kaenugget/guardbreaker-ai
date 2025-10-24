@@ -22,7 +22,7 @@ Inspired by [Gandalf AI](https://gandalf.lakera.ai/), enhanced with Redis and Cl
 
 - **🎯 4 Progressive Levels**: From naive guardians to AI-powered sentinels
 - **🛡️ Real-time Guard Visualization**: See exactly which security mechanisms trigger
-- **⚡ Redis-Powered**: Smart caching, rate limiting, streams, and vector search
+- **⚡ KV-Powered**: Smart caching, rate limiting, and pattern tracking via Cloudflare KV
 - **☁️ Edge Computing**: Sub-100ms response times via Cloudflare Workers
 - **📊 Attack Pattern Learning**: Learn from successful attacks across all users
 - **🎨 Modern UI/UX**: Beautiful, responsive design with smooth animations
@@ -37,8 +37,8 @@ Inspired by [Gandalf AI](https://gandalf.lakera.ai/), enhanced with Redis and Cl
 └─────────────────┘    └─────────────────┘    └─────────────────┘
                                                        │
                        ┌─────────────────┐    ┌─────────────────┐
-                       │   Redis Cache   │────│   OpenAI API    │
-                       │   (Upstash)     │    │   (GPT-3.5)     │
+                       │ Cloudflare KV    │────│   OpenAI API    │
+                       │ (Redis-like)     │    │   (GPT-3.5)     │
                        └─────────────────┘    └─────────────────┘
 ```
 
@@ -46,7 +46,7 @@ Inspired by [Gandalf AI](https://gandalf.lakera.ai/), enhanced with Redis and Cl
 
 - **Frontend**: React 18 + TypeScript + Tailwind CSS + Framer Motion
 - **Backend**: Cloudflare Workers + TypeScript
-- **Database**: Redis (Upstash) for caching, sessions, and rate limiting
+- **Database**: Cloudflare KV (Redis-like storage) for caching, sessions, and rate limiting
 - **AI**: OpenAI GPT-3.5 Turbo API
 - **Deployment**: Cloudflare Pages + Workers
 
@@ -134,7 +134,7 @@ cd frontend && npm run dev
 - `GET /api/patterns?level=...` - Get successful attack patterns
 - `GET /api/leaderboard` - Get completion leaderboard
 
-## 📊 Redis Schema
+## 📊 Cloudflare KV Schema
 
 ```
 Keys:
@@ -151,7 +151,7 @@ Keys:
 
 - **Real-time Guard Visualization**: Users see exactly which guards trigger
 - **Educational Dashboard**: Learn from anonymized successful attacks
-- **Redis-Powered Smart Caching**: 80%+ cost reduction on API calls
+- **KV-Powered Smart Caching**: 80%+ cost reduction on API calls
 - **Edge Computing**: Global sub-100ms response times
 - **Attack Pattern Library**: Crowdsourced database of techniques
 - **Modern UI/UX**: Beautiful, intuitive design explaining security concepts
