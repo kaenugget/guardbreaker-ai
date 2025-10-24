@@ -1,0 +1,48 @@
+{
+  "name": "guardbreaker-ai",
+  "version": "1.0.0",
+  "description": "Educational AI Security Challenge Game - Learn prompt injection and AI safety through hands-on challenges",
+  "main": "index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "pages:dev": "wrangler pages dev",
+    "pages:deploy": "wrangler pages deploy",
+    "build": "npm run build:worker && npm run build:frontend",
+    "build:worker": "cd workers && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "setup": "npm install && cd workers && npm install && cd ../frontend && npm install",
+    "clean": "rm -rf node_modules frontend/node_modules workers/node_modules",
+    "test": "echo \"Run the demo with: ./demo.sh\""
+  },
+  "keywords": [
+    "ai-security",
+    "prompt-injection",
+    "educational",
+    "redis",
+    "cloudflare",
+    "openai",
+    "hackathon",
+    "cybersecurity",
+    "machine-learning"
+  ],
+  "author": "GuardBreaker AI Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/guardbreaker-ai.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/guardbreaker-ai/issues"
+  },
+  "homepage": "https://github.com/yourusername/guardbreaker-ai#readme",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20231218.0",
+    "wrangler": "^3.19.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "ioredis": "^5.3.2",
+    "openai": "^4.20.0"
+  }
+}

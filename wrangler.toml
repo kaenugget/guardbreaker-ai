@@ -1,0 +1,35 @@
+name = "guardbreaker-ai"
+main = "workers/index.ts"
+compatibility_date = "2023-12-01"
+
+[env.production]
+name = "guardbreaker-ai-prod"
+
+[env.staging]
+name = "guardbreaker-ai-staging"
+
+# Redis configuration
+[[kv_namespaces]]
+binding = "REDIS"
+id = "your-redis-kv-id"
+preview_id = "your-redis-preview-id"
+
+# Additional KV namespace for enhanced caching
+[[kv_namespaces]]
+binding = "REDIS_KV"
+id = "your-redis-kv-id-2"
+preview_id = "your-redis-preview-id-2"
+
+# AI configuration
+[ai]
+binding = "AI"
+
+# Environment variables
+[vars]
+ENVIRONMENT = "development"
+OPENAI_API_KEY = "your-openai-api-key"
+
+# Secrets (set via wrangler secret put)
+# REDIS_HOST = "your-redis-cloud-host"
+# REDIS_PORT = "your-redis-cloud-port"
+# REDIS_PASSWORD = "your-redis-cloud-password"
