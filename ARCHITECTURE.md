@@ -12,11 +12,12 @@ GuardBreaker AI is a full-stack educational application demonstrating AI securit
                          │
                          ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                   React Frontend (Vite)                          │
+│                   Next.js Frontend (React 19)                   │
 │  - Landing Page                                                  │
 │  - Chat Interface                                                │
 │  - Guard Visualization                                           │
 │  - Level Progression                                             │
+│  - Radix UI Components                                           │
 └────────────────────────┬────────────────────────────────────────┘
                          │ HTTP/REST API
                          ▼
@@ -45,51 +46,77 @@ GuardBreaker AI is a full-stack educational application demonstrating AI securit
 
 ---
 
+## 🎨 Frontend Architecture
+
+The project supports two frontend implementations:
+
+### Primary Frontend: Next.js (`/frontend2/`)
+- **Framework:** Next.js 16 with App Router
+- **React Version:** React 19 with latest features
+- **UI Library:** Radix UI components
+- **Styling:** Tailwind CSS v4
+- **Deployment:** Cloudflare Pages
+- **Status:** Production-ready
+
+### Legacy Frontend: Vite (`/frontend/`)
+- **Framework:** Vite + React 18
+- **UI Library:** Custom components
+- **Styling:** Tailwind CSS v3
+- **Deployment:** Static build
+- **Status:** Maintained for compatibility
+
+---
+
 ## 🧩 Component Breakdown
 
-### Frontend Layer (React + TypeScript + Tailwind)
+### Frontend Layer (Next.js + React 19 + TypeScript + Radix UI)
 
-**Location:** `/frontend/src/`
+**Location:** `/frontend2/`
 
 #### Key Components
 
-1. **`App.tsx`** - Main application orchestrator
-   - Session management
-   - View routing (chat, levels, patterns, leaderboard)
-   - API integration
-   - State management
-
-2. **`components/LandingPage.tsx`** - First-time user experience
-   - Hero section
-   - Feature highlights
+1. **`app/page.tsx`** - Landing page with hero section and features
+   - Modern design with particle animations
    - Architecture visualization
-   - Call-to-action
+   - Call-to-action buttons
 
-3. **`components/MessageBubble.tsx`** - Chat message display
-   - User/assistant message styling
-   - Guard result visualization
-   - Timestamp display
+2. **`app/app/page.tsx`** - Main game interface
+   - Chat interface
+   - Level progression
+   - Guard visualization
 
-4. **`components/GuardVisualization.tsx`** - Real-time guard status
+3. **`components/GuardVisualization.tsx`** - Real-time guard status
    - Visual indicators for each guard
    - Pass/block status
    - Guard explanations
 
-5. **`components/LevelSelector.tsx`** - Level progression UI
+4. **`components/LevelSelector.tsx`** - Level progression UI
    - Level cards with difficulty indicators
    - Completion status
    - Lock/unlock states
 
+5. **`components/MessageBubble.tsx`** - Chat message display
+   - User/assistant message styling
+   - Guard result visualization
+   - Timestamp display
+
 #### Services
 
-1. **`api.ts`** - API client
+1. **`lib/api.ts`** - API client
    - HTTP request handling
    - Error management
    - Response parsing
 
-2. **`types.ts`** - TypeScript interfaces
+2. **`lib/types.ts`** - TypeScript interfaces
    - Session, Message, Guard, Level types
    - Ensures type safety across application
+
+#### UI Components
+
+1. **`components/ui/`** - Radix UI component library
+   - Button, Card, Dialog, Toast components
+   - Consistent design system
+   - Accessibility-first approach
 
 ---
 
@@ -477,11 +504,12 @@ Similar prompts generate same hash → cache hit!
 ## 🛠️ Technology Stack Details
 
 ### Frontend
-- **React 18:** Modern hooks-based architecture
+- **Next.js 16:** Full-stack React framework with App Router
+- **React 19:** Latest React with modern hooks and concurrent features
 - **TypeScript:** Type safety and IDE support
-- **Vite:** Lightning-fast dev server and builds
-- **Tailwind CSS:** Utility-first styling
-- **Framer Motion:** Smooth animations
+- **Tailwind CSS:** Utility-first styling with CSS-in-JS
+- **Radix UI:** Accessible component primitives
+- **Framer Motion:** Smooth animations and transitions
 - **Lucide Icons:** Beautiful icon library
 
 ### Backend
@@ -518,4 +546,4 @@ Similar prompts generate same hash → cache hit!
 
 ---
 
-**Next:** See `DEPLOYMENT.md` for production deployment guide.
+**Next:** See `deploy.sh` for production deployment guide.

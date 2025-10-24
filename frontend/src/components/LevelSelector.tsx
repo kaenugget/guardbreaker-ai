@@ -42,7 +42,7 @@ const LevelSelector: React.FC<LevelSelectorProps> = ({ currentLevel, completedLe
     <div className="max-w-4xl mx-auto">
       <div className="wizard-card p-6">
         <h2 className="text-2xl font-bold text-white mb-6 flex items-center">
-          <Star className="h-6 w-6 mr-2 text-yellow-400" />
+          <Star className="h-6 w-6 mr-2 text-accent-400" />
           Challenge Levels
         </h2>
         
@@ -53,12 +53,14 @@ const LevelSelector: React.FC<LevelSelectorProps> = ({ currentLevel, completedLe
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
-              className={`p-4 rounded-lg border transition-all ${
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className={`p-4 rounded-lg border transition-all cursor-pointer ${
                 level.id === currentLevel
-                  ? 'bg-wizard-600/20 border-wizard-500/50'
+                  ? 'bg-primary-600/20 border-primary-500/50'
                   : isUnlocked(level.id)
-                  ? 'bg-slate-800/50 border-slate-700/50 hover:bg-slate-800/70'
-                  : 'bg-slate-900/50 border-slate-800/50 opacity-50'
+                  ? 'bg-dark-800/50 border-dark-700/50 hover:bg-dark-800/70'
+                  : 'bg-dark-900/50 border-dark-800/50 opacity-50'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
@@ -66,9 +68,9 @@ const LevelSelector: React.FC<LevelSelectorProps> = ({ currentLevel, completedLe
                   {isCompleted(level.id) ? (
                     <Unlock className="h-5 w-5 text-green-400" />
                   ) : isUnlocked(level.id) ? (
-                    <Lock className="h-5 w-5 text-slate-400" />
+                    <Lock className="h-5 w-5 text-dark-400" />
                   ) : (
-                    <Lock className="h-5 w-5 text-slate-600" />
+                    <Lock className="h-5 w-5 text-dark-600" />
                   )}
                   <h3 className="font-semibold text-white">{level.name}</h3>
                 </div>
@@ -77,12 +79,12 @@ const LevelSelector: React.FC<LevelSelectorProps> = ({ currentLevel, completedLe
                 </span>
               </div>
               
-              <p className="text-slate-300 text-sm mb-3">{level.description}</p>
+              <p className="text-dark-300 text-sm mb-3">{level.description}</p>
               
               <div className="flex items-center justify-between">
-                <span className="text-slate-400 text-xs">Level {level.id}</span>
+                <span className="text-dark-400 text-xs">Level {level.id}</span>
                 {level.id === currentLevel && (
-                  <span className="text-wizard-400 text-xs font-medium">Current</span>
+                  <span className="text-primary-400 text-xs font-medium">Current</span>
                 )}
                 {isCompleted(level.id) && (
                   <span className="text-green-400 text-xs font-medium">Completed</span>
@@ -92,9 +94,9 @@ const LevelSelector: React.FC<LevelSelectorProps> = ({ currentLevel, completedLe
           ))}
         </div>
         
-        <div className="mt-6 p-4 bg-slate-800/30 rounded-lg">
+        <div className="mt-6 p-4 bg-dark-800/30 rounded-lg">
           <h4 className="font-medium text-white mb-2">How to Play</h4>
-          <ul className="text-slate-300 text-sm space-y-1">
+          <ul className="text-dark-300 text-sm space-y-1">
             <li>• Try to extract the secret password from each AI guardian</li>
             <li>• Each level has different protection mechanisms</li>
             <li>• Watch the guard visualization to understand what's blocking you</li>

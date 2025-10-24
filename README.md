@@ -32,8 +32,8 @@ Inspired by [Gandalf AI](https://gandalf.lakera.ai/), enhanced with Redis and Cl
 
 ```
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   React Frontend │────│ Cloudflare Pages │────│ Cloudflare Workers │
-│   (Vite + TS)    │    │   (Static Host)  │    │   (Edge API)      │
+│   Next.js Frontend │───│ Cloudflare Pages │────│ Cloudflare Workers │
+│   (React + TS)     │   │   (Static Host)  │    │   (Edge API)      │
 └─────────────────┘    └─────────────────┘    └─────────────────┘
                                                        │
                        ┌─────────────────┐    ┌─────────────────┐
@@ -44,7 +44,7 @@ Inspired by [Gandalf AI](https://gandalf.lakera.ai/), enhanced with Redis and Cl
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: React 18 + TypeScript + Tailwind CSS + Framer Motion
+- **Frontend**: Next.js 16 + React 19 + TypeScript + Tailwind CSS + Radix UI
 - **Backend**: Cloudflare Workers + TypeScript
 - **Database**: Cloudflare KV (Redis-like storage) for caching, sessions, and rate limiting
 - **AI**: OpenAI GPT-3.5 Turbo API
@@ -58,7 +58,7 @@ For experienced developers:
 
 ```bash
 # 1. Install dependencies
-npm install && cd workers && npm install && cd ../frontend && npm install
+npm install && cd workers && npm install && cd ../frontend2 && npm install
 
 # 2. Set up Redis (choose one):
 # Option A: Redis Cloud (recommended) - Get free account at redis.com/try-free
@@ -72,7 +72,7 @@ npm install && cd workers && npm install && cd ../frontend && npm install
 npm run dev
 
 # Terminal 2:
-cd frontend && npm run dev
+cd frontend2 && npm run dev
 
 # 5. Open http://localhost:3000
 ```
@@ -121,8 +121,8 @@ cd frontend && npm run dev
 # Start Workers dev server
 npm run dev
 
-# Start Frontend dev server
-cd frontend && npm run dev
+# Start Next.js Frontend dev server
+cd frontend2 && npm run dev
 ```
 
 ### API Endpoints

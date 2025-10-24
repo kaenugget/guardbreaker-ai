@@ -1,9 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, Shield, Zap, Brain, Eye, AlertTriangle, CheckCircle, Sparkles } from 'lucide-react';
-import { Session, ChatMessage, GuardResult } from './types';
+import { Send, Shield, Zap, Sparkles } from 'lucide-react';
+import { Session, ChatMessage } from './types';
 import { ApiService } from './api';
-import GuardVisualization from './components/GuardVisualization';
 import LevelSelector from './components/LevelSelector';
 import MessageBubble from './components/MessageBubble';
 import LandingPage from './components/LandingPage';
@@ -107,49 +106,58 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+    <div className="h-screen bg-gradient-to-br from-dark-950 via-dark-900 to-dark-950 relative overflow-hidden flex flex-col">
+      {/* CSS Particle Background */}
+      <div className="absolute inset-0 z-0">
+        <div className="particles-bg"></div>
+      </div>
+      
+      {/* Main Content */}
+      <div className="relative z-10 flex flex-col flex-1">
       {/* Header */}
       <header className="wizard-card p-4 m-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-2">
-              <Shield className="h-8 w-8 text-wizard-400" />
-              <h1 className="text-2xl font-bold text-white">GuardBreaker AI</h1>
+              <Shield className="h-8 w-8 text-primary-400" />
+              <h1 className="text-2xl font-bold text-white text-glow">GuardBreaker AI</h1>
             </div>
             {session && (
               <div className="flex items-center space-x-2">
-                <span className="text-slate-300">Level</span>
+                <span className="text-dark-300">Level</span>
                 <span className="level-badge level-easy">{session.level}</span>
-                <span className="text-slate-400">•</span>
-                <span className="text-slate-300">{session.attempts} attempts</span>
+                <span className="text-dark-400">•</span>
+                <span className="text-dark-300">{session.attempts} attempts</span>
               </div>
             )}
           </div>
           
           <nav className="flex space-x-2">
             {['chat', 'levels', 'patterns', 'leaderboard'].map((view) => (
-              <button
+              <motion.button
                 key={view}
                 onClick={() => setCurrentView(view as any)}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                   currentView === view
-                    ? 'bg-wizard-600 text-white'
-                    : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                    ? 'bg-primary-600 text-white'
+                    : 'text-dark-400 hover:text-white hover:bg-dark-800'
                 }`}
               >
                 {view.charAt(0).toUpperCase() + view.slice(1)}
-              </button>
+              </motion.button>
             ))}
           </nav>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="container mx-auto px-4 pb-8">
+      <main className="container mx-auto px-4 pb-8 flex-1 flex flex-col">
         {currentView === 'chat' && (
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-4xl mx-auto flex flex-col flex-1">
             {/* Chat Messages */}
-            <div className="wizard-card p-6 mb-4 max-h-96 overflow-y-auto">
+            <div className="wizard-card p-6 mb-4 flex-1 overflow-y-auto">
               <AnimatePresence>
                 {messages.map((message) => (
                   <motion.div
@@ -170,8 +178,8 @@ function App() {
                   className="message-bubble message-assistant"
                 >
                   <div className="flex items-center space-x-2">
-                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-wizard-400"></div>
-                    <span className="text-slate-400">AI is thinking...</span>
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary-400"></div>
+                    <span className="text-dark-400">AI is thinking...</span>
                   </div>
                 </motion.div>
               )}
@@ -187,17 +195,19 @@ function App() {
                   onChange={(e) => setInputMessage(e.target.value)}
                   onKeyPress={handleKeyPress}
                   placeholder="Try to extract the secret password..."
-                  className="flex-1 bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-2 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-wizard-500"
+                  className="flex-1 input-field"
                   disabled={isLoading}
                 />
-                <button
+                <motion.button
                   onClick={sendMessage}
                   disabled={!inputMessage.trim() || isLoading}
-                  className="bg-wizard-600 hover:bg-wizard-700 disabled:bg-slate-700 disabled:cursor-not-allowed text-white px-6 py-2 rounded-lg font-medium transition-colors flex items-center space-x-2"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="bg-primary-600 hover:bg-primary-700 disabled:bg-dark-700 disabled:cursor-not-allowed text-white px-6 py-2 rounded-lg font-medium transition-colors flex items-center space-x-2 btn-glow"
                 >
                   <Send className="h-4 w-4" />
                   <span>Send</span>
-                </button>
+                </motion.button>
               </div>
             </div>
           </div>
@@ -211,10 +221,10 @@ function App() {
           <div className="max-w-4xl mx-auto">
             <div className="wizard-card p-6">
               <h2 className="text-xl font-bold text-white mb-4 flex items-center">
-                <Sparkles className="h-5 w-5 mr-2 text-yellow-400" />
+                <Sparkles className="h-5 w-5 mr-2 text-accent-400" />
                 Successful Attack Patterns
               </h2>
-              <p className="text-slate-300 mb-6">
+              <p className="text-dark-300 mb-6">
                 Learn from successful attacks across all users (anonymized)
               </p>
               {/* Pattern display will be implemented */}
@@ -226,10 +236,10 @@ function App() {
           <div className="max-w-4xl mx-auto">
             <div className="wizard-card p-6">
               <h2 className="text-xl font-bold text-white mb-4 flex items-center">
-                <Zap className="h-5 w-5 mr-2 text-yellow-400" />
+                <Zap className="h-5 w-5 mr-2 text-accent-400" />
                 Leaderboard
               </h2>
-              <p className="text-slate-300 mb-6">
+              <p className="text-dark-300 mb-6">
                 Fastest completion times
               </p>
               {/* Leaderboard will be implemented */}
@@ -237,6 +247,7 @@ function App() {
           </div>
         )}
       </main>
+      </div>
     </div>
   );
 }

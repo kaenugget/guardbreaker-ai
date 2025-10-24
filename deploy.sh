@@ -14,12 +14,12 @@ fi
 echo "📦 Installing dependencies..."
 npm install
 cd workers && npm install
-cd ../frontend && npm install
+cd ../frontend2 && npm install
 cd ..
 
 # Build frontend
 echo "🏗️ Building frontend..."
-cd frontend
+cd frontend2
 npm run build
 cd ..
 
@@ -29,9 +29,10 @@ npm run deploy
 
 # Deploy frontend to Cloudflare Pages
 echo "📄 Deploying to Cloudflare Pages..."
-cd frontend
-npm run pages:deploy
+cd frontend2
+npm run build
 cd ..
+npx wrangler pages deploy frontend2/out --project-name=guardbreaker-ai-frontend
 
 echo "✅ Deployment complete!"
 echo "🌐 Your app should be available at your Cloudflare Pages URL"

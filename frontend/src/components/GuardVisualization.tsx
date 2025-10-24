@@ -45,7 +45,7 @@ const GuardVisualization: React.FC<GuardVisualizationProps> = ({ guardResults, c
 
   return (
     <div className={`space-y-2 ${className}`}>
-      <h4 className="text-sm font-medium text-slate-300 mb-2">Guard Status</h4>
+      <h4 className="text-sm font-medium text-dark-300 mb-2">Guard Status</h4>
       <div className="flex flex-wrap gap-2">
         {guardResults.map((result, index) => (
           <motion.div
@@ -59,7 +59,7 @@ const GuardVisualization: React.FC<GuardVisualizationProps> = ({ guardResults, c
             {getGuardIcon(result.guardName)}
             <span className="ml-1">{getGuardDescription(result.guardName)}</span>
             {result.blocked && (
-              <AlertTriangle className="h-3 w-3 ml-1 text-guard-400" />
+              <AlertTriangle className="h-3 w-3 ml-1 text-red-400" />
             )}
             {!result.blocked && (
               <CheckCircle className="h-3 w-3 ml-1 text-green-400" />

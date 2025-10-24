@@ -1,6 +1,6 @@
 import { Session, ChatResponse, Level } from './types';
 
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
+const API_BASE = import.meta.env.VITE_API_URL || 'https://guardbreaker-ai.kaelanwanshengfung.workers.dev/api';
 
 export class ApiService {
   static async createSession(): Promise<Session> {

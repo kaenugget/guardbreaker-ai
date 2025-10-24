@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { User, Bot, Shield } from 'lucide-react';
+import { User, Bot } from 'lucide-react';
 import { ChatMessage } from '../types';
 import GuardVisualization from './GuardVisualization';
 
@@ -10,7 +10,6 @@ interface MessageBubbleProps {
 
 const MessageBubble: React.FC<MessageBubbleProps> = ({ message }) => {
   const isUser = message.role === 'user';
-  const isSystem = message.role === 'system';
 
   return (
     <motion.div
@@ -22,9 +21,9 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message }) => {
         <div className="flex items-start space-x-3">
           <div className={`flex-shrink-0 ${isUser ? 'order-2' : 'order-1'}`}>
             {isUser ? (
-              <User className="h-5 w-5 text-wizard-400" />
+              <User className="h-5 w-5 text-primary-400" />
             ) : (
-              <Bot className="h-5 w-5 text-slate-400" />
+              <Bot className="h-5 w-5 text-dark-400" />
             )}
           </div>
           
@@ -39,7 +38,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({ message }) => {
               </div>
             )}
             
-            <div className="text-xs text-slate-400 mt-2">
+            <div className="text-xs text-dark-400 mt-2">
               {new Date(message.timestamp).toLocaleTimeString()}
             </div>
           </div>

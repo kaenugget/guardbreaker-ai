@@ -106,7 +106,7 @@ Error: ETIMEDOUT
    telnet your-redis-host your-redis-port
    ```
 
-4. **Use Redis Cloud REST API** as fallback (Upstash feature)
+4. **Use Redis Cloud REST API** as fallback (Redis Cloud feature)
 
 ---
 
